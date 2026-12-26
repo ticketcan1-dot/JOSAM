@@ -258,16 +258,16 @@ insert into storage.buckets (id, name, public) values ('josam', 'josam', true) o
 do $install$
 declare
   v_menu jsonb := $menu${"collections": [
-  {"name":"Entrées chaudes","description":"À partager, ou pas.","image":"/produits/03-calamars-frits.webp"},
+  {"name":"Entrées chaudes","description":"À partager, ou pas.","image":"/produits/calamars-frits.webp"},
   {"name":"Salades","description":"Fraîches et généreuses.","image":"/produits/09-burrata.webp"},
   {"name":"Pizzas","description":"Cuites au feu de bois.","image":"/produits/13-pizza-champignons-truffe.webp"},
-  {"name":"Pâtes et risotto","description":"Crémeuses et généreuses.","image":"/produits/21-tagliatelles-saumon.webp"},
-  {"name":"Burgers","description":"La sauce fromage qui coule.","image":"/produits/27-burger-sauce-fromage.webp"},
-  {"name":"Boissons","description":"Fraîches et maison.","image":"/produits/29-cocktail-fruits-rouges.webp"}
+  {"name":"Pâtes et risotto","description":"Crémeuses et généreuses.","image":"/produits/tagliatelles-saumon.webp"},
+  {"name":"Burgers","description":"La sauce fromage qui coule.","image":"/produits/burger-sauce-fromage.webp"},
+  {"name":"Boissons","description":"Fraîches et maison.","image":"/produits/cocktail-fruits-rouges.webp"}
 ], "dishes": [
-  {"name":"Melanzane","collection":"Entrées chaudes","description":"Mille-feuilles au four d’aubergines au coulis de sauce tomate, mozzarella et parmesan.","price":50,"image":""},
-  {"name":"Mac & Cheese","collection":"Entrées chaudes","description":"Macaroni sauce cheddar et jambon de dinde fumée, gratiné à la mozzarella.","price":50,"image":"/produits/02-mac-and-cheese.webp","featured":5},
-  {"name":"Calamars frits","collection":"Entrées chaudes","description":"Au citron, sauce aïoli.","price":55,"image":"/produits/03-calamars-frits.webp","featured":3},
+  {"name":"Melanzane","collection":"Entrées chaudes","description":"Mille-feuilles au four d’aubergines au coulis de sauce tomate, mozzarella et parmesan.","price":50,"image":"/produits/melanzane.webp"},
+  {"name":"Mac & Cheese","collection":"Entrées chaudes","description":"Macaroni sauce cheddar et jambon de dinde fumée, gratiné à la mozzarella.","price":50,"image":"/produits/mac-and-cheese.webp","featured":5},
+  {"name":"Calamars frits","collection":"Entrées chaudes","description":"Au citron, sauce aïoli.","price":55,"image":"/produits/calamars-frits.webp","featured":3},
   {"name":"Cassoulet pil pil","collection":"Entrées chaudes","description":"Gambas à l’ail et huile d’olive, avec piment d’Espelette et herbes.","price":60,"image":""},
   {"name":"Bella di Nizza","collection":"Salades","description":"Mesclun de salades, thon, œuf dur, haricots verts, pomme de terre, champignons frais, tomates confites, vinaigrette à l’huile d’olive et crème de balsamique.","price":55,"image":""},
   {"name":"Caesar","collection":"Salades","description":"Salade romaine, poulet crispy, croûtons, parmesan, sauce césar et tomates cerises.","price":60,"image":""},
@@ -282,23 +282,23 @@ declare
   {"name":"Bolognaise","collection":"Pâtes et risotto","description":"Spaghetti sauce bolognaise, viande, basilic et parmesan.","price":65,"image":""},
   {"name":"Carbonara","collection":"Pâtes et risotto","description":"Rigatoni au jambon de volaille, sauce carbonara aux œufs, parmesan et poivre noir.","price":65,"image":""},
   {"name":"Lasagna gratinée","collection":"Pâtes et risotto","description":"Lasagnes à la bolognaise, gratinées au four.","price":65,"image":""},
-  {"name":"Ravioli épinards","collection":"Pâtes et risotto","description":"Ravioli de ricotta et épinards, coulis de tomate concassée au beurre, stracciatella de burrata, basilic et parmesan.","price":65,"image":""},
-  {"name":"Gambas Arabiata","collection":"Pâtes et risotto","description":"Spaghetti sauce bisque, gambas, crème de habanero relevée, tomate cerise, stracciatella de burrata et parmesan.","price":70,"image":"/produits/19-gambas-arabiata.webp","featured":0},
-  {"name":"Salamone","collection":"Pâtes et risotto","description":"Penne sauce crème de saumon fumé et stracciatella de burrata.","price":70,"image":""},
-  {"name":"Tagliatelles au saumon","collection":"Pâtes et risotto","description":"Tagliatelles à la crème, saumon, tomates cerises, parmesan et basilic.","price":null,"image":"/produits/21-tagliatelles-saumon.webp"},
-  {"name":"Fruits de mer","collection":"Pâtes et risotto","description":"Tagliatelles aux fruits de mer, sauce crème de bisque.","price":75,"image":""},
-  {"name":"Risotto crevettes et petits pois","collection":"Pâtes et risotto","description":"Risotto crémeux aux herbes, crevettes, petits pois, parmesan et romarin.","price":null,"image":"/produits/23-risotto-crevettes.webp","featured":6},
-  {"name":"Burger poulet pané","collection":"Burgers","description":"Poulet pané, cheddar, salade, tomate et sauce du chef.","price":65,"image":""},
-  {"name":"Cheese Burger","collection":"Burgers","description":"Steak de viande hachée, cheddar, salade, tomate et sauce du chef.","price":70,"image":""},
-  {"name":"Burger gourmand","collection":"Burgers","description":"Steak de viande hachée, champignons, cheddar, oignons caramélisés, tomate, salade, cornichons et sauce du chef.","price":85,"image":""},
-  {"name":"Burger sauce fromage","collection":"Burgers","description":"Pain nappé de sauce au fromage, viande, salade, tomate et frites.","price":null,"image":"/produits/27-burger-sauce-fromage.webp","featured":4},
-  {"name":"Mojito citron menthe","collection":"Boissons","description":"Citron, menthe fraîche, glaçons et eau pétillante.","price":null,"image":"/produits/28-mojito-citron-menthe.webp"},
-  {"name":"Cocktail fruits rouges","collection":"Boissons","description":"Boisson glacée aux fruits rouges, écorce de citron.","price":null,"image":"/produits/29-cocktail-fruits-rouges.webp","featured":7},
-  {"name":"Citron menthe frappé","collection":"Boissons","description":"Citron et menthe mixés avec de la glace.","price":null,"image":"/produits/30-citron-menthe-frappe.webp"},
-  {"name":"Latte glacé caramel","collection":"Boissons","description":"Café, lait froid, caramel et glaçons, servis en couches.","price":null,"image":"/produits/31-latte-glace-caramel.webp"},
-  {"name":"Frappé caramel","collection":"Boissons","description":"Café frappé, caramel, chantilly et une boule de glace.","price":null,"image":"/produits/32-frappe-caramel.webp"},
-  {"name":"Jus de mangue chantilly","collection":"Boissons","description":"Mangue mixée et crème chantilly.","price":null,"image":"/produits/33-mangue-chantilly.webp"},
-  {"name":"Jus mangue et fraise","collection":"Boissons","description":"Mangue et fraise en deux couches, écorce d’orange.","price":null,"image":"/produits/34-mangue-fraise.webp"}
+  {"name":"Ravioli épinards","collection":"Pâtes et risotto","description":"Ravioli de ricotta et épinards, coulis de tomate concassée au beurre, stracciatella de burrata, basilic et parmesan.","price":65,"image":"/produits/ravioli-epinards.webp"},
+  {"name":"Gambas Arabiata","collection":"Pâtes et risotto","description":"Spaghetti sauce bisque, gambas, crème de habanero relevée, tomate cerise, stracciatella de burrata et parmesan.","price":70,"image":"/produits/gambas-arabiata.webp","featured":0},
+  {"name":"Salamone","collection":"Pâtes et risotto","description":"Penne sauce crème de saumon fumé et stracciatella de burrata.","price":70,"image":"/produits/salamone.webp"},
+  {"name":"Tagliatelles au saumon","collection":"Pâtes et risotto","description":"Tagliatelles à la crème, saumon, tomates cerises, parmesan et basilic.","price":null,"image":"/produits/tagliatelles-saumon.webp"},
+  {"name":"Fruits de mer","collection":"Pâtes et risotto","description":"Tagliatelles aux fruits de mer, sauce crème de bisque.","price":75,"image":"/produits/fruits-de-mer.webp"},
+  {"name":"Risotto crevettes et petits pois","collection":"Pâtes et risotto","description":"Risotto crémeux aux herbes, crevettes, petits pois, parmesan et romarin.","price":null,"image":"/produits/risotto-crevettes.webp","featured":6},
+  {"name":"Burger poulet pané","collection":"Burgers","description":"Poulet pané, cheddar, salade, tomate et sauce du chef.","price":65,"image":"/produits/burger-poulet-pane.webp"},
+  {"name":"Cheese Burger","collection":"Burgers","description":"Steak de viande hachée, cheddar, salade, tomate et sauce du chef.","price":70,"image":"/produits/cheese-burger.webp"},
+  {"name":"Burger gourmand","collection":"Burgers","description":"Steak de viande hachée, champignons, cheddar, oignons caramélisés, tomate, salade, cornichons et sauce du chef.","price":85,"image":"/produits/burger-gourmand.webp"},
+  {"name":"Burger sauce fromage","collection":"Burgers","description":"Pain nappé de sauce au fromage, viande, salade, tomate et frites.","price":null,"image":"/produits/burger-sauce-fromage.webp","featured":4},
+  {"name":"Mojito citron menthe","collection":"Boissons","description":"Citron, menthe fraîche, glaçons et eau pétillante.","price":null,"image":"/produits/mojito-citron-menthe.webp"},
+  {"name":"Cocktail fruits rouges","collection":"Boissons","description":"Boisson glacée aux fruits rouges, écorce de citron.","price":null,"image":"/produits/cocktail-fruits-rouges.webp","featured":7},
+  {"name":"Citron menthe frappé","collection":"Boissons","description":"Citron et menthe mixés avec de la glace.","price":null,"image":"/produits/citron-menthe-frappe.webp"},
+  {"name":"Latte glacé caramel","collection":"Boissons","description":"Café, lait froid, caramel et glaçons, servis en couches.","price":null,"image":"/produits/latte-glace-caramel.webp"},
+  {"name":"Frappé caramel","collection":"Boissons","description":"Café frappé, caramel, chantilly et une boule de glace.","price":null,"image":"/produits/frappe-caramel.webp"},
+  {"name":"Jus de mangue chantilly","collection":"Boissons","description":"Mangue mixée et crème chantilly.","price":null,"image":"/produits/mangue-chantilly.webp"},
+  {"name":"Jus mangue et fraise","collection":"Boissons","description":"Mangue et fraise en deux couches, écorce d’orange.","price":null,"image":"/produits/mangue-fraise.webp"}
 ]}$menu$::jsonb;
 begin
   insert into public.josam_settings (id, city, instagram) values (1, 'Casablanca', 'josamcaferestaurant') on conflict (id) do nothing;
