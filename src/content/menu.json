@@ -8,12 +8,12 @@
   {
    "name": "Salades",
    "description": "Fraîches et généreuses.",
-   "image": "/produits/09-burrata.webp"
+   "image": "/produits/burrata.webp"
   },
   {
    "name": "Pizzas",
    "description": "Cuites au feu de bois.",
-   "image": "/produits/13-pizza-champignons-truffe.webp"
+   "image": "/produits/pizza-champignons-truffe.webp"
   },
   {
    "name": "Pâtes et risotto",
@@ -60,42 +60,42 @@
    "collection": "Entrées chaudes",
    "description": "Gambas à l’ail et huile d’olive, avec piment d’Espelette et herbes.",
    "price": 60,
-   "image": ""
+   "image": "/produits/cassoulet-pil-pil.webp"
   },
   {
    "name": "Bella di Nizza",
    "collection": "Salades",
    "description": "Mesclun de salades, thon, œuf dur, haricots verts, pomme de terre, champignons frais, tomates confites, vinaigrette à l’huile d’olive et crème de balsamique.",
    "price": 55,
-   "image": ""
+   "image": "/produits/bella-di-nizza.webp"
   },
   {
    "name": "Caesar",
    "collection": "Salades",
    "description": "Salade romaine, poulet crispy, croûtons, parmesan, sauce césar et tomates cerises.",
    "price": 60,
-   "image": ""
+   "image": "/produits/caesar.webp"
   },
   {
    "name": "Légumes grillés",
    "collection": "Salades",
    "description": "Mesclun de salades, légumes grillés et marinés, tomates confites et oignons aigre-doux.",
    "price": 60,
-   "image": ""
+   "image": "/produits/legumes-grilles.webp"
   },
   {
    "name": "Gambas Caesar",
    "collection": "Salades",
    "description": "Salade romaine, gambas sautées au pesto de basilic, croûtons, parmesan, sauce césar et tomates cerises.",
    "price": 65,
-   "image": ""
+   "image": "/produits/gambas-caesar.webp"
   },
   {
    "name": "Burrata",
    "collection": "Salades",
    "description": "Burrata, mesclun de salades, tomates cerises et sauce pesto.",
    "price": 65,
-   "image": "/produits/09-burrata.webp",
+   "image": "/produits/burrata.webp",
    "featured": 1
   },
   {
@@ -103,28 +103,28 @@
    "collection": "Salades",
    "description": "Tartare d’avocat, quinoa, gambas sautées et stracciatella de burrata.",
    "price": 65,
-   "image": ""
+   "image": "/produits/tartare-avocat-quinoa.webp"
   },
   {
    "name": "Pizza saumon fumé",
    "collection": "Pizzas",
    "description": "Base crème, mozzarella, saumon fumé, stracciatella et tomates cerises. Cuite au feu de bois.",
    "price": null,
-   "image": "/produits/11-pizza-saumon.webp"
+   "image": "/produits/pizza-saumon-fume.webp"
   },
   {
    "name": "Pizza crevettes et courgettes",
    "collection": "Pizzas",
    "description": "Base crème, mozzarella, crevettes, courgettes, stracciatella et parmesan. Cuite au feu de bois.",
    "price": null,
-   "image": "/produits/12-pizza-crevettes-courgettes.webp"
+   "image": "/produits/pizza-crevettes-courgettes.webp"
   },
   {
    "name": "Pizza champignons et truffe",
    "collection": "Pizzas",
    "description": "Mozzarella, champignons, crème de truffe et basilic. Cuite au feu de bois.",
    "price": null,
-   "image": "/produits/13-pizza-champignons-truffe.webp",
+   "image": "/produits/pizza-champignons-truffe.webp",
    "featured": 2
   },
   {
@@ -132,28 +132,28 @@
    "collection": "Pâtes et risotto",
    "description": "Tagliatelles aux champignons, poulet rôti et parmesan.",
    "price": 65,
-   "image": ""
+   "image": "/produits/alfredo.webp"
   },
   {
    "name": "Bolognaise",
    "collection": "Pâtes et risotto",
    "description": "Spaghetti sauce bolognaise, viande, basilic et parmesan.",
    "price": 65,
-   "image": ""
+   "image": "/produits/bolognaise.webp"
   },
   {
    "name": "Carbonara",
    "collection": "Pâtes et risotto",
    "description": "Rigatoni au jambon de volaille, sauce carbonara aux œufs, parmesan et poivre noir.",
    "price": 65,
-   "image": ""
+   "image": "/produits/carbonara.webp"
   },
   {
    "name": "Lasagna gratinée",
    "collection": "Pâtes et risotto",
    "description": "Lasagnes à la bolognaise, gratinées au four.",
    "price": 65,
-   "image": ""
+   "image": "/produits/lasagna-gratinee.webp"
   },
   {
    "name": "Ravioli épinards",
