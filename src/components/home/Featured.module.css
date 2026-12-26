@@ -1,0 +1,10 @@
+.section { display: grid; padding: 88px 0 84px; background: var(--papier); color: var(--encre); overflow: clip; }
+.title { padding: 0 var(--gutter); color: var(--vert); }
+.track { display: flex; gap: 14px; margin-top: 32px; padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--gutter); scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.track li { flex: 0 0 min(62vw, 270px); scroll-snap-align: start; }
+.all { justify-self: start; margin: 38px var(--gutter) 0; }
+@media (min-width: 900px) {
+    .section { padding: 130px 0 120px; }
+    .track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 46px 24px; margin-top: 50px; overflow: visible; }
+}

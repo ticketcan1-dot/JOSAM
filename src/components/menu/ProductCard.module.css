@@ -1,0 +1,49 @@
+/* --h: height of the photo, always 4:5; --add: size of the button that sits on its sharp corner */
+.card { --h: 125cqw; --add: 50px; position: relative; container-type: inline-size; }
+.open { display: grid; width: 100%; text-align: left; -webkit-tap-highlight-color: transparent; }
+.photo {
+    position: relative;
+    display: block;
+    height: var(--h);
+    overflow: hidden;
+    border-radius: var(--photo);
+    background: var(--papier-ombre);
+    transition: border-radius 0.6s var(--ease);
+}
+.image { transition: scale 1s var(--ease); }
+.tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 11px;
+    border-radius: var(--petale-xs);
+    background: var(--sable);
+    color: var(--vert-nuit);
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.2;
+}
+.name { margin-top: 12px; padding-right: 6px; font: 700 1.125rem/1.16 var(--display); text-wrap: balance; }
+.price { margin-top: 4px; color: var(--encre-douce); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.add {
+    position: absolute;
+    right: 0;
+    top: calc(var(--h) - var(--add));
+    display: grid;
+    place-items: center;
+    width: var(--add);
+    height: var(--add);
+    border-radius: 24px 0 var(--photo) 0;
+    background: var(--sable);
+    color: var(--vert);
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.3s, color 0.3s, transform 0.3s var(--spring);
+}
+.add:active { transform: scale(0.88); }
+.add[data-added] { background: var(--vert); color: var(--sable); }
+
+@media (hover: hover) {
+    .open:hover .image { scale: 1.05; }
+    .add:hover { background: var(--vert); color: var(--sable); }
+}
