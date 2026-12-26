@@ -6,6 +6,7 @@ import { cart } from '@/lib/cart';
 import { hasPrice, money, twoVoices } from '@/lib/format';
 import Title from '@/components/brand/Title';
 import Photo from '@/components/Photo';
+import { isReady, readyPhoto } from '@/content/photos';
 import { useSite } from '@/components/site/Site';
 import styles from './ProductSheet.module.css';
 
@@ -62,7 +63,8 @@ function Sheet({ dish, onClose }) {
                 <div className={styles.scroll}>
                     <div ref={photo} className={styles.photo} onPointerDown={(e) => { if (e.pointerType !== 'mouse') drag.start(e); }}>
                         <motion.div key={view} className={styles.fill} initial={{ scale: 1.12, opacity: view ? 0 : 1 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.1, ease: EASE }}>
-                            <Photo src={photos[view]} alt={dish.name} sizes="(min-width: 900px) 520px, 100vw" priority />
+                            <Photo src={photos[view]} alt={dish.name} sizes="(min-width: 900px) 520px, 100vw" priority
+                                style={isReady(photos[view]) ? { background: `url("${readyPhoto(photos[view], 540)}") center / cover` } : undefined} />
                         </motion.div>
                         <span className={styles.grip} aria-hidden="true" />
                         {photos.length > 1 && (

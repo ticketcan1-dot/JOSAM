@@ -22,7 +22,7 @@ export default function ProductCard({ dish, priority = false }) {
         <article className={styles.card}>
             <button type="button" className={styles.open} onClick={() => openDish(dish._id)} aria-label={`${dish.name}, ${priceOf(dish, currency)}. Voir le détail`}>
                 <span ref={photo} className={styles.photo}>
-                    <Photo src={dish.image} priority={priority} sizes="(min-width: 900px) 23vw, 46vw" className={styles.image} />
+                    <Photo src={dish.image} priority={priority} sizes="(min-width: 900px) 23vw, 40vw" className={styles.image} />
                     {dish.tags.includes('Nouveau') && <span className={styles.tag}>Nouveau</span>}
                 </span>
                 <span className={styles.name}>{dish.name}</span>

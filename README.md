@@ -39,6 +39,8 @@ Une variable ajoutée après coup ne compte qu'au déploiement suivant (**Redepl
 4. **Réglages** : adresse, téléphone, horaires. Le propriétaire y crée aussi les comptes des gérants.
 
 Les photos des produits sont verticales, en 4:5 (1200 × 1500 pixels) : la carte les affiche en entier.
+Celles du dossier `public/produits` ont des versions légères, préparées avec `npm run photos` : à relancer après chaque photo
+ajoutée, et une photo remplacée doit changer de nom (les téléphones gardent l'ancienne un an).
 
 ## Se connecter
 

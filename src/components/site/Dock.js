@@ -7,6 +7,7 @@ import { cartCount, cartTotal, useCart } from '@/lib/cart';
 import { money, plural } from '@/lib/format';
 import NavLink from './NavLink';
 import { useSite } from './Site';
+import { isReady, readyPhoto } from '@/content/photos';
 import styles from './Dock.module.css';
 
 /** Main navigation: under the thumb on a phone, at the top right on a computer. */
@@ -52,7 +53,7 @@ export default function Dock() {
                 )}
             </nav>
             {flying.map((f) => (
-                <span key={f.id} className={styles.fly} aria-hidden="true" style={{ left: f.x, top: f.y, '--dx': `${f.dx}px`, '--dy': `${f.dy}px`, backgroundImage: `url("${f.image.startsWith('/') ? `/_next/image?url=${encodeURIComponent(f.image)}&w=390&q=75` : f.image}")` }} />
+                <span key={f.id} className={styles.fly} aria-hidden="true" style={{ left: f.x, top: f.y, '--dx': `${f.dx}px`, '--dy': `${f.dy}px`, backgroundImage: `url("${isReady(f.image) ? readyPhoto(f.image, 240) : f.image}")` }} />
             ))}
         </>
     );

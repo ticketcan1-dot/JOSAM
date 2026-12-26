@@ -32,7 +32,7 @@ export default class Film {
             while (this.queue.length && !this.abort.signal.aborted) {
                 const i = this.queue.shift();
                 try {
-                    const response = await fetch(filmImage(i), { signal: this.abort.signal });
+                    const response = await fetch(filmImage(i), { signal: this.abort.signal, priority: i < 6 ? 'high' : 'low' }); // the photos of the page go first
                     if (response.ok) this.blobs[i] = await response.blob();
                 } catch { /* offline or closed: the nearest image is shown instead */ }
             }

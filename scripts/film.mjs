@@ -119,10 +119,10 @@ try {
 
     mkdirSync(FILM, { recursive: true });
     readdirSync(FILM).filter((f) => /^(\d{3}\.webp|motion\.bin)$/.test(f)).forEach((f) => rmSync(join(FILM, f)));
-    for (const quality of [78, 68, 58]) { // light enough for a phone on a mobile network
+    for (const quality of [58, 50]) { // light enough for a phone on a mobile network
         const sizes = [];
-        await each(pictures, async (file, i) => { sizes[i] = (await sharp(file).resize(WIDTH, HEIGHT, { fit: 'cover', withoutEnlargement: true }).webp({ quality, effort: 4 }).toFile(image(i))).size; });
-        if (sizes.reduce((t, s) => t + s, 0) < 8e6) break;
+        await each(pictures, async (file, i) => { sizes[i] = (await sharp(file).resize(WIDTH, HEIGHT, { fit: 'cover', withoutEnlargement: true }).webp({ quality, effort: 6 }).toFile(image(i))).size; });
+        if (sizes.reduce((t, s) => t + s, 0) < 6e6) break;
     }
 
     // How things move from one image to the next: with it the film slides, without it the images only fade into each other

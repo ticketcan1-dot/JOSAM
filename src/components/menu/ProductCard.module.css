@@ -7,7 +7,7 @@
     height: var(--h);
     overflow: hidden;
     border-radius: var(--photo);
-    background: var(--papier-ombre);
+    background: var(--vert-nuit); /* the colour of the photos, while they arrive */
     transition: border-radius 0.6s var(--ease);
 }
 .image { transition: scale 1s var(--ease); }
