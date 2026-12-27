@@ -27,15 +27,22 @@ function explain(error) {
     return new HttpError(500, 'Le serveur a rencontré un problème. Réessayez.');
 }
 
+/** The time spent on the server, visible in the browser's tools: to see at once what is slow. */
+function timed(response, start) {
+    response.headers.set('Server-Timing', `app;dur=${Math.round(performance.now() - start)}`);
+    return response;
+}
+
 /** Wraps a route handler: turns thrown errors into JSON responses. */
 export function handler(fn) {
     return async (request, ctx) => {
+        const start = performance.now();
         try {
             if (!connected()) throw new HttpError(503, 'Carte d’exemple : les codes arrivent dès que la base de données est reliée.', 'example');
-            return await fn(request, ctx);
+            return timed(await fn(request, ctx), start);
         } catch (error) {
             const { status, message, code } = explain(error);
-            return NextResponse.json({ success: false, error: message, code }, { status });
+            return timed(NextResponse.json({ success: false, error: message, code }, { status }), start);
         }
     };
 }

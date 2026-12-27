@@ -8,9 +8,11 @@ const inHours = (hours) => new Date(Date.now() + hours * HOUR).toISOString();
 export const openUntil = () => inHours(6);
 export const trackedUntil = () => inHours(24);
 
-/** Creates the cart's ticket with a short code not used by any other cart. Carts that have expired leave their codes. */
+/** Carts that have expired leave their codes. Done once the customer has been answered. */
+export const clearExpired = () => run(from('tickets').delete().lt('expires_at', new Date().toISOString()).select('id')).catch(console.error);
+
+/** Creates the cart's ticket with a short code not used by any other cart. */
 export async function createTicket(data) {
-    await run(from('tickets').delete().lt('expires_at', new Date().toISOString()).select('id'));
     for (let attempt = 0; ; attempt++) {
         try {
             return await insert('tickets', { ...data, code: randomCode(attempt < 6 ? 4 : 5), secret: randomSecret(), expiresAt: openUntil() });
@@ -29,8 +31,8 @@ export async function ownTicket(code, request) {
     return ticket;
 }
 
-/** What the customer's phone needs to show its ticket. */
-export async function ticketView(ticket, currency) {
+/** What the customer's phone needs to show its ticket. `priced`: its lines, when they have just been priced. */
+export async function ticketView(ticket, currency, priced) {
     const base = { code: ticket.code, version: ticket.version, status: ticket.status, tableNumber: ticket.tableNumber };
     if (ticket.status === 'ordered') {
         const order = await one(from('orders').select().eq('id', ticket.order));
@@ -43,5 +45,5 @@ export async function ticketView(ticket, currency) {
             currency,
         };
     }
-    return { ...base, ...(await priceItems(ticket.items)), currency };
+    return { ...base, ...(priced || await priceItems(ticket.items)), currency };
 }
